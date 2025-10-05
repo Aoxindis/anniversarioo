@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per Te ❤️</title>
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: #fff0f6;
+    color: #333;
+    margin: 0;
+    padding: 50px;
+}
+
+h1 {
+    color: #ff3c78;
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background: #ff3c78;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #ff1c5f;
+}
+
+.messages {
+    display: none; /* nascosto all’inizio */
+}
+
+.messages p {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 2s ease;
+    font-size: 1.2rem;
+    margin: 20px 0;
+}
+
+.image-container {
+    display: none; /* nascosto all’inizio */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.image-wrapper {
+    margin: 20px 0;
+    max-width: 35vw;
+    position: relative;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    opacity: 0;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.image-wrapper img.active {
+    opacity: 1;
+}
+
+.caption {
+    position: relative;
+    margin-top: 10px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 10px;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.caption.active {
+    opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<h1>Per Te ❤️</h1>
+<button id="startBtn">Apri il nostro ricordo 💖</button>
+
+<div class="messages" id="messages">
+    <p>Questo sito celebra il nostro primo anno insieme 💖</p>
+    <p>Voglio che tu sappia quanto ti amo ogni giorno 🌹</p>
+    <p>Grazie per essere nella mia vita, sei speciale! 🥰</p>
+</div>
+
+<div class="image-container" id="imageContainer">
+    <div class="image-wrapper">
+        <img src="prima.jpeg">
+        <div class="caption">Il primo passo di un viaggio meraviglioso...</div>
+    </div>
+    <div class="image-wrapper">
+        <img src="regaloMuseo.jpeg">
+        <div class="caption">Momenti felici insieme....</div>
+    </div>
+    <div class="image-wrapper">
+        <img src="Gli specchi mostrano la superficie, ma solo tu vedi dentro di me.jpeg">
+        <div class="caption">Gli specchi mostrano la superficie, ma solo tu vedi dentro di me .... </div>
+    </div>
+    <div class="image-wrapper">
+        <img src="ora.jpeg">
+        <div class="caption">12 mesi, 52 settimane, 365 giorni... infiniti sorrisi 💞</div>
+    </div>
+</div>
+
+<audio id="bgMusic" src="The Weeknd, Playboi Carti - Timeless.mp3" loop></audio>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const messages = document.querySelectorAll('.messages p');
+const messagesContainer = document.getElementById('messages');
+const imageContainer = document.getElementById('imageContainer');
+const wrappers = document.querySelectorAll('.image-wrapper');
+const music = document.getElementById('bgMusic');
+
+startBtn.addEventListener('click', () => {
+    startBtn.style.display = 'none';
+    messagesContainer.style.display = 'block';
+    music.play().catch(() => {
+        console.log("Clicca per avviare la musica se non parte automaticamente");
+    });
+
+    // Mostra i messaggi lentamente
+    messages.forEach((msg, i) => {
+        setTimeout(() => {
+            msg.style.opacity = 1;
+            msg.style.transform = 'translateY(0)';
+            if(i === messages.length - 1){
+                setTimeout(() => {
+                    imageContainer.style.display = 'flex';
+                    startCarousel();
+                }, 1000);
+            }
+        }, 2000 * i);
+    });
+});
+
+// Mostra le immagini una alla volta e le lascia visibili
+function startCarousel(){
+    let current = 0;
+    function showNextImage(){
+        if(current < wrappers.length){
+            const img = wrappers[current].querySelector('img');
+            const caption = wrappers[current].querySelector('.caption');
+            img.classList.add('active');
+            caption.classList.add('active');
+            current++;
+            setTimeout(showNextImage, 5000); // 5 secondi tra le immagini
+        }
+    }
+    showNextImage();
+}
+</script>
+
+</body>
+</html>
